@@ -1,0 +1,27 @@
+PROJETO ESTOQUE E VENDAS - NETBEANS 29 / JAVA 26 / MYSQL
+
+1) Abra a pasta projeto_estoque_venda pelo NetBeans (File > Open Project).
+2) Confirme que o MySQL Server esta iniciado.
+3) No MySQL Workbench, execute o arquivo sql/banco_projeto_estoque_vendas.sql.
+   O script cria as tabelas se ainda nao existirem e cria o administrador inicial
+   somente se o e-mail admin@sistema.com ainda nao estiver cadastrado.
+4) Adicione o MySQL Connector/J ao projeto:
+   - Botao direito em Libraries > Add JAR/Folder.
+   - Selecione o arquivo mysql-connector-j-26.10.0.jar que foi extraido no seu PC.
+   - O Connector/J 26.7.0 que ja aparece no seu NetBeans tambem pode ser usado.
+5) Abra Conexao.java e ajuste USUARIO e SENHA para as credenciais do seu MySQL.
+   Por padrao esta configurado usuario root e senha vazia.
+6) Execute Main.java.
+
+LOGIN INICIAL (somente se o usuario ainda nao existir):
+E-mail: admin@sistema.com
+Senha: 123456
+
+IMPORTANTE:
+- O sistema agora consulta e grava os cadastros diretamente no MySQL.
+- A finalizacao da venda usa transacao: grava venda, itens e baixa estoque;
+  se alguma etapa falhar, a operacao e desfeita.
+- As senhas continuam em texto simples porque a tabela atual do projeto foi
+  criada dessa forma. Para uso real, deve-se migrar para hash de senha.
+- Os botoes de exclusao respeitam as chaves estrangeiras: registros usados em
+  vendas nao podem ser apagados sem antes tratar o historico.
